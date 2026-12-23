@@ -51,7 +51,7 @@ Each investigation includes: full email header walkthrough, authentication resul
 | 7 | **UN Compensation** | 419 Fraud | 🟠 High | Compromised ISP account + Reply-To hijacking |
 | 8 | **Next-of-Kin Inheritance** | 419 Fraud | 🟠 High | Compromised university account + Reply-To hijacking |
 | 9 | **HSBC ATM Card Release** | 419 Fraud | 🟠 High | Hijacked university Google Workspace account + courier-fee pretext |
-| 10 | **Fake Recruiter Retargeting Campaign** | Recruitment Fraud / PII Harvesting | 🟠 High | Three Gmail senders linked to one operator by template fingerprints |
+| 10 | **Fake Recruiter Retargeting Campaign** | Recruitment Fraud / PII Harvesting | 🟠 High | Five emails linked to one operator by template and wording fingerprints |
 
 ---
 

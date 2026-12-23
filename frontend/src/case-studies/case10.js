@@ -1,19 +1,19 @@
 // ── CASE 10: Fake Recruiter Campaign ────────────────────────────────────
-// Merged campaign case: four fake recruiter emails, one operator.
+// Merged campaign case: five fake recruiter emails, one operator.
 // Recipient address, tracking IDs, and message hashes are redacted. URLs are defanged.
 export default {
     id: "fake-recruiter-retargeting-campaign",
     title: "Fake Recruiter Retargeting Campaign",
-    subtitle: "Four emails, four Gmail accounts, one operator",
+    subtitle: "Five emails, five Gmail accounts, one operator",
     date: "2026-11-08",
-    dateEnd: "2026-11-20",
+    dateEnd: "2026-12-16",
     severity: "High",
     category: "Recruitment Fraud / PII Harvesting",
-    tags: ["Job Scam", "Fake Recruiter", "Campaign", "Account Rotation", "Persona Reuse", "CV Harvesting", "Tracking Pixel", "OSINT Scraping", "Gmail Abuse"],
+    tags: ["Job Scam", "Fake Recruiter", "Campaign", "Account Rotation", "Persona Reuse", "CV Harvesting", "Tracking Pixel", "OSINT Scraping", "Gmail Abuse", "Newly Registered Domain"],
     summary:
-      "Four unsolicited recruiter emails reached the same inbox within 12 days, each from a different free Gmail account. All four share one template: the same subject format, the same HTML structure, and the same paraphrase of the recipient's public portfolio. The first email posed as 'Ashmont Search', an agency with no discoverable registration or web presence, and asked for a CV. The second dropped the agency, added a hidden mail-merge tracking pixel, and asked for a one-word reply. The third dropped every identity marker and asked only about career interests. A week later the fourth reused the first email's 'Gideon S' persona as 'Gideon Salau', added a salary lure, and asked for the CV again. The operator rotated accounts, softened the ask after each non-reply, then reset to the CV request. Every IP in all four emails belongs to Google, and Gmail strips the sender's client IP, so header geolocation is impossible. All authentication passes because the accounts are genuine Gmail accounts. The campaign links through template structure and persona reuse, not infrastructure.",
-    verdict: "Recruitment Fraud Campaign: One Operator, Four Rotated Gmail Accounts",
-    tldr: "One operator sent four fake recruiter emails from four Gmail accounts in 12 days: CV request, keyword reply, open question, then a salary lure asking for the CV again under a reused 'Gideon' persona. All auth passes. Template fingerprints link them.",
+      "Five unsolicited recruiter emails reached the same inbox within 38 days, each sent through a different free Gmail account. All five share one template: the same subject format, the same HTML structure, and the same paraphrase of the recipient's public portfolio. The first email posed as 'Ashmont Search', an agency with no discoverable registration or web presence, and asked for a CV. The second dropped the agency, added a hidden mail-merge tracking pixel, and asked for a one-word reply. The third dropped every identity marker and asked only about career interests. A week later the fourth reused the first email's 'Gideon S' persona as 'Gideon Salau', added a salary lure, and asked for the CV again. The fifth, 26 days later, hid its Gmail account behind careersvisor.com, a domain registered five days before the first email, and reused the profile sentence from the second and third. The operator rotated accounts, softened the ask after each non-reply, then reset to the CV request. Every IP in all five emails belongs to Google, and Gmail strips the sender's client IP, so header geolocation is impossible. The first four pass all authentication because the accounts are genuine Gmail accounts. The fifth passes SPF for gmail.com only, and nothing authenticates its From domain. The campaign links through template structure, wording, and persona reuse, not infrastructure.",
+    verdict: "Recruitment Fraud Campaign: One Operator, Five Rotated Gmail Accounts",
+    tldr: "One operator sent five fake recruiter emails through five Gmail accounts in 38 days: CV request, keyword reply, open question, a salary lure under a reused 'Gideon' persona, then a newly registered domain fronting a Gmail account. Template and wording fingerprints link them.",
 
     screenshots: [],
 
@@ -24,19 +24,21 @@ export default {
         { emailId: "e2", sent: "Wed 11 Nov 2026, 10:48 SGT", sender: "qakinola29@gmail.com",         persona: "Professional Executive Talent Relations Specialist", ask: "Reply INTERESTED or OPEN" },
         { emailId: "e3", sent: "Fri 13 Nov 2026, 09:25 SGT", sender: "samuel.executive28@gmail.com", persona: "None (unsigned)",                                   ask: "Share future career interests" },
         { emailId: "e4", sent: "Fri 20 Nov 2026, 08:09 SGT", sender: "gideonsalau83@gmail.com",      persona: "Gideon Salau (no title, agency, or signature)",       ask: "Send résumé as a YES" },
+        { emailId: "e5", sent: "Wed 16 Dec 2026, 10:28 SGT", sender: "hammedholas@careersvisor.com (via holahoney001@gmail.com)", persona: "Hammed Holas / 'Hola', Independent Executive Career Consultant", ask: "Say whether open to opportunities" },
       ],
     fingerprints: [
-      { indicator: "Subject Header",        values: ["NAME + HEADLINE", "Name | Headline", "Name | Headline", "NAME + HEADLINE"],                         shared: true  },
-      { indicator: "HTML Nesting",            values: ["ltr > div > auto", "ltr > div > auto", "ltr > div > auto", "ltr > auto"],                      shared: true  },
-      { indicator: "Scraped Profile Summary", values: ["Yes", "Yes", "Yes", "Yes"],                                                             shared: true  },
-      { indicator: "Sender Domain",           values: ["gmail.com", "gmail.com", "gmail.com", "gmail.com"],                                           shared: true  },
-      { indicator: "Delivery Window (SGT)",   values: ["08:21", "10:48", "09:25", "08:09"],                                                       shared: true  },
-      { indicator: "Authentication",          values: ["All pass", "All pass", "All pass", "All pass"],                                              shared: true  },
-      { indicator: "Sender Account",          values: ["gideons134679", "qakinola29", "samuel.executive28", "gideonsalau83"],                             shared: false },
-      { indicator: "Agency Name",            values: ["Ashmont Search", "None", "None", "None"],                                                shared: false },
-      { indicator: "Tracking Pixel",          values: ["None", "p.mailmerge.eu", "None", "None"],                                                shared: false },
-      { indicator: "Date Header Offset",      values: ["+0100", "-0800", "+0100", "+0100"],                                                       shared: false },
-      { indicator: "Google Relay IP Address",            values: ["209.85.220.41", "209.85.220.65", "209.85.220.41", "209.85.220.41"],                               shared: false },
+      { indicator: "Subject Header",        values: ["NAME + HEADLINE", "Name | Headline", "Name | Headline", "NAME + HEADLINE", "HEADLINE | NAME"],                         shared: true  },
+      { indicator: "HTML Nesting",            values: ["ltr > div > auto", "ltr > div > auto", "ltr > div > auto", "ltr > auto", "ltr > div > auto"],                      shared: true  },
+      { indicator: "Scraped Profile Summary", values: ["Yes", "Yes", "Yes", "Yes", "Yes"],                                                             shared: true  },
+      { indicator: "Sender Domain",           values: ["gmail.com", "gmail.com", "gmail.com", "gmail.com", "careersvisor.com"],                       shared: false },
+      { indicator: "Envelope Sender Domain",  values: ["gmail.com", "gmail.com", "gmail.com", "gmail.com", "gmail.com"],                              shared: true  },
+      { indicator: "Delivery Window (SGT)",   values: ["08:21", "10:48", "09:25", "08:09", "10:28"],                                                       shared: true  },
+      { indicator: "Authentication",          values: ["All pass", "All pass", "All pass", "All pass", "SPF only"],                                  shared: false },
+      { indicator: "Sender Account",          values: ["gideons134679", "qakinola29", "samuel.executive28", "gideonsalau83", "holahoney001"],                             shared: false },
+      { indicator: "Agency Name",            values: ["Ashmont Search", "None", "None", "None", "None"],                                                shared: false },
+      { indicator: "Tracking Pixel",          values: ["None", "p.mailmerge.eu", "None", "None", "mailfoogae.appspot.com"],                                                shared: false },
+      { indicator: "Date Header Offset",      values: ["+0100", "-0800", "+0100", "+0100", "+0100"],                                                       shared: false },
+      { indicator: "Google Relay IP Address",            values: ["209.85.220.41", "209.85.220.65", "209.85.220.41", "209.85.220.41", "209.85.220.41"],                               shared: false },
     ],
     },
 
@@ -218,6 +220,54 @@ export default {
           { flag: "No signature, title, phone, website, or LinkedIn profile",                          severity: "Medium" },
         ],
       },
+      {
+        id: "e5",
+        label: "Email 5: Hammed Holas",
+        date: "2026-12-16",
+        severity: "High",
+        emailHeaders: [
+          // Delivery & Routing
+          { key: "Delivered-To",     value: "[recipient]", flagged: false },
+          { key: "Received",         value: "by 2002:a05:7118:252:b0:1ec:fca0:f95a with SMTP id j18csp6070998ggv; Tue, 15 Dec 2026 18:28:45 -0800 (PST)", flagged: false }, // decodes to 10.5.113.24, recipient's Gmail mailbox server
+          { key: "X-Received",       value: "by 2002:a05:690c:4d87:b0:8b4:d0a3:dd4e with SMTP id 00721157ae682-8b7bedb3114mr2704787b3; Tue, 15 Dec 2026 18:28:45 -0800 (PST)", flagged: false }, // decodes to 10.5.105.12, Google internal
+          { key: "Return-Path",      value: "<holahoney001@gmail.com>", flagged: true }, // real sending account; does not match the From domain
+          { key: "Received",         value: "from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41]) by mx.google.com with SMTPS; Tue, 15 Dec 2026 18:28:45 -0800 (PST)", flagged: false }, // Google outbound relay, AS15169
+          { key: "Received",         value: "from mail-yw1-f182.google.com (mail-yw1-f182.google.com. [209.85.128.182]) by smtp.gmail.com with ESMTPSA; Tue, 15 Dec 2026 18:28:44 -0800 (PST)", flagged: true }, // Gmail 'Send mail as' alias routed through smtp.gmail.com
+          { key: "X-Received",       value: "by 2002:a05:690e:4793:20b0:680:57a8:2f13 with SMTP id 956f58d0204a3-680a3dedad1mr639570d50; Tue, 15 Dec 2026 18:28:44 -0800 (PST)", flagged: false }, // decodes to 10.5.105.14, Google internal
+          { key: "X-Originating-IP", value: "(absent: Gmail strips the sender's client IP)", flagged: true },
+
+          // Sender Identity
+          { key: "From",     value: "Hammed Holas <hammedholas@careersvisor.com>", flagged: true }, // domain registered 2026-11-03, five days before email 1
+          { key: "To",       value: "Adrian Lee <[recipient]>", flagged: true }, // mail-merge personalisation
+          { key: "Reply-To", value: "(not set)", flagged: false }, // replies go to careersvisor.com
+
+          // Content
+          { key: "Subject", value: "EXPLORING CYBERSECURITY, IT GOVERNANCE & TECHNOLOGY OPERATIONS OPPORTUNITIES | ADRIAN LEE", flagged: true }, // same template with the name moved to the end
+          { key: "Date",    value: "Wed, 16 Dec 2026 03:28:30 +0100", flagged: true }, // = 02:28 UTC = 10:28 SGT Wednesday; same offset as emails 1, 3 and 4
+
+          // Authentication
+          { key: "Authentication-Results", value: "mx.google.com; spf=pass smtp.mailfrom=holahoney001@gmail.com", flagged: true }, // SPF covers gmail.com only; no dkim or dmarc result for the From domain
+          { key: "Received-SPF",           value: "pass (google.com: domain of holahoney001@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41", flagged: false },
+          { key: "DKIM-Signature",         value: "(absent: only Google's internal X-Google-DKIM-Signature, d=1e100.net)", flagged: true }, // nothing signs for careersvisor.com
+          { key: "ARC-Seal",               value: "i=1; cv=none; d=google.com", flagged: false },
+
+          // Message Structure
+          { key: "Message-ID",              value: "<CAMhMGyv=fgFJobDoH4w2GiA0Z0eA3AjLR2PuKgJZ-d0kaqX9Dw@mail.gmail.com>", flagged: true }, // Gmail-issued ID under a careersvisor.com From address
+          { key: "Content-Type",            value: "multipart/alternative; boundary=\"000000000000b01e580662b70889\"", flagged: false },
+          { key: "HTML body structure",     value: "<div dir=\"ltr\"><div><div dir=\"auto\">...", flagged: true }, // campaign template fingerprint, identical to emails 1-3
+          { key: "Embedded tracking pixel", value: "<img style=\"width:0px;max-height:0px;overflow:hidden\" src=\"hxxps://mailfoogae[.]appspot[.]com/t?sender=[redacted]&type=zerocontent&guid=[redacted]\">", flagged: true }, // Streak open tracker; sender value decodes to holahoney001@gmail.com
+        ],
+        redFlags: [
+          { flag: "Profile sentence near-identical to emails 2 and 3: same operator",                       severity: "High" },
+          { flag: "From domain careersvisor.com registered 3 Nov 2026, five days before email 1",           severity: "High" },
+          { flag: "From domain hides a free Gmail account: Return-Path is holahoney001@gmail.com",          severity: "High" },
+          { flag: "Hidden Streak tracking pixel logs opens",                                                severity: "High" },
+          { flag: "No company, client, role, or EA licence number",                                         severity: "High" },
+          { flag: "No DKIM signature or DMARC record for careersvisor.com: From address is unauthenticated", severity: "Medium" },
+          { flag: "Self-styled title: 'Independent Executive Career Consultant and Executive Communication Strategist'", severity: "Medium" },
+          { flag: "Name mismatch: 'Hammed Holas' in From, 'Hola' in the signature",                         severity: "Medium" },
+        ],
+      },
     ],
 
     // ── Campaign-level findings ────────────────────────────────────────────────
@@ -226,28 +276,30 @@ export default {
       { flag: "Campaign opens with a CV request to an unverified sender: PII harvest", severity: "Critical" },
   
       // High
-      { flag: "Four sender identities in 12 days: account rotation",                           severity: "High" },
+      { flag: "Five sender identities in 38 days: account rotation",                           severity: "High" },
       { flag: "Ask softens after each non-reply, then resets: CV, keyword, open question, CV again", severity: "High" },
       { flag: "Email 4 reuses email 1's 'Gideon S' persona on a new account: same operator",   severity: "High" },
-      { flag: "Same template across all four emails: one operator",                            severity: "High" },
-      { flag: "All four paraphrase the recipient's public portfolio: OSINT scraping",          severity: "High" },
-      { flag: "Every sender uses free Gmail; no agency domain, licence, or verifiable identity", severity: "High" },
+      { flag: "Email 5 reuses the profile sentence from emails 2 and 3: same operator",        severity: "High" },
+      { flag: "Email 5's domain was registered five days before the campaign began",           severity: "High" },
+      { flag: "Same template across all five emails: one operator",                            severity: "High" },
+      { flag: "All five paraphrase the recipient's public portfolio: OSINT scraping",          severity: "High" },
+      { flag: "Every email leaves through a free Gmail account; no licence or verifiable identity", severity: "High" },
 
       // Medium
-      { flag: "Sender IP concealed in all four: only Google relay and private Google addresses", severity: "Medium" },
+      { flag: "Sender IP concealed in all five: only Google relay and private Google addresses", severity: "Medium" },
       { flag: "All sends land between 08:00 and 11:00 SGT: scheduled to the recipient's morning", severity: "Medium" },
-      { flag: "Mail-merge tooling confirmed by tracking pixel in email 2",                        severity: "Medium" },
+      { flag: "Open tracking in emails 2 and 5; email 2's pixel confirms mail-merge tooling",                        severity: "Medium" },
 
       // Low
-      { flag: "Date offsets disagree (+0100, -0800, +0100, +0100): timezone is not a location signal", severity: "Low" },
-      { flag: "All authentication passes via Google: header checks offer no protection",        severity: "Low" },
+      { flag: "Date offsets disagree (+0100 in four emails, -0800 in email 2): timezone is not a location signal", severity: "Low" },
+      { flag: "Emails 1 to 4 pass all authentication via Google: header checks offer little protection",        severity: "Low" },
     ],
   
     analysis: [
       {
         step: "1. Campaign Timeline",
         content:
-          "Four emails arrived in 12 days from four Gmail accounts. The first carried the fullest persona and the strongest ask: a named agency and a CV request. The second dropped the agency and asked for a one-word reply. The third dropped every identity marker and asked an open question. The operator rotated accounts and lowered the barrier to reply after each silence. A week after the third email, the fourth reset to the strongest ask: a CV, sweetened with a salary range.",
+          "Five emails arrived in 38 days through five Gmail accounts. The first carried the fullest persona and the strongest ask: a named agency and a CV request. The second dropped the agency and asked for a one-word reply. The third dropped every identity marker and asked an open question. The operator rotated accounts and lowered the barrier to reply after each silence. A week after the third email, the fourth reset to the strongest ask: a CV, sweetened with a salary range. After 26 quiet days, the fifth returned to an open question from a custom domain.",
         codeBlock: {
           language: "text",
           title: "Timeline",
@@ -256,30 +308,32 @@ export default {
   1  Sun 08 Nov 08:21    gideons134679@gmail.com        Ashmont Search        Send CV + target roles
   2  Wed 11 Nov 10:48    qakinola29@gmail.com           Talent Relations      Reply INTERESTED / OPEN
   3  Fri 13 Nov 09:25    samuel.executive28@gmail.com   none                  Share career interests
-  4  Fri 20 Nov 08:09    gideonsalau83@gmail.com        Gideon Salau          Send résumé as a YES`,
+  4  Fri 20 Nov 08:09    gideonsalau83@gmail.com        Gideon Salau          Send résumé as a YES
+  5  Wed 16 Dec 10:28    hammedholas@careersvisor.com   Hammed Holas          Open to opportunities?`,
         },
       },
       {
         step: "2. Attribution by Template, Not Infrastructure",
         content:
-          "No infrastructure links these emails. Each uses a different account, and the shared Google relays serve millions of senders. The link is the template. All four subjects pair the recipient's name with a profile headline. All four HTML bodies nest a dir=\"auto\" block inside a dir=\"ltr\" block; email 4 drops one wrapper div between them. All four open with a paraphrase of the recipient's public profile. Emails 2 and 3 share an unsigned 'Best regards' sign-off. Email 4 adds the strongest single link: it reuses email 1's 'Gideon S' persona. Structure matching caught what IP and domain matching cannot.",
+          "No infrastructure links these emails. Each uses a different account, and the shared Google relays serve millions of senders. The link is the template. All five subjects pair the recipient's name with a profile headline. All five HTML bodies nest a dir=\"auto\" block inside a dir=\"ltr\" block; email 4 drops one wrapper div between them. All five include a paraphrase of the recipient's public profile. Emails 2 and 3 share an unsigned 'Best regards' sign-off. Email 4 reuses email 1's 'Gideon S' persona, and email 5 reuses the profile sentence from emails 2 and 3. Structure matching caught what IP and domain matching cannot.",
         codeBlock: {
           language: "text",
           title: "Shared fingerprints",
-          code: `Indicator            Email 1              Email 2              Email 3              Email 4
-  ──────────────────────────────────────────────────────────────────────────────────────────────
-  Subject template     NAME + HEADLINE      Name | Headline      Name | Headline      NAME + HEADLINE
-  HTML nesting         ltr > div > auto     ltr > div > auto     ltr > div > auto     ltr > auto
-  Scraped summary      yes                  yes                  yes                  yes
-  Sender domain        gmail.com            gmail.com            gmail.com            gmail.com
-  Authentication       all pass             all pass             all pass             all pass
-  Delivery (SGT)       08:21                10:48                09:25                08:09`,
+          code: `Indicator            Email 1              Email 2              Email 3              Email 4              Email 5
+  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Subject template     NAME + HEADLINE      Name | Headline      Name | Headline      NAME + HEADLINE      HEADLINE | NAME
+  HTML nesting         ltr > div > auto     ltr > div > auto     ltr > div > auto     ltr > auto           ltr > div > auto
+  Scraped summary      yes                  yes                  yes                  yes                  yes
+  Sender domain        gmail.com            gmail.com            gmail.com            gmail.com            careersvisor.com
+  Envelope domain      gmail.com            gmail.com            gmail.com            gmail.com            gmail.com
+  Authentication       all pass             all pass             all pass             all pass             SPF only
+  Delivery (SGT)       08:21                10:48                09:25                08:09                10:28`,
         },
       },
       {
         step: "3. IP Sweep: Every Address Belongs to Google",
         content:
-          "Each email shows one public IP and two or three 2002:: IPv6 addresses. The public IPs are Google outbound relays in AS15169. The 2002:: addresses embed private 10.x IPv4 addresses, which are Google's internal transport hosts and the recipient's own mailbox servers. Private addresses carry no geolocation. Gmail strips X-Originating-IP, so the sender's client IP never reaches the recipient. Geolocating these values returns Google's data centres, not the operator.",
+          "Emails 1 to 4 show one public IP each and email 5 shows two. Each email also carries two or three distinct 2002:: IPv6 addresses. The public IPs are Google outbound relays in AS15169. The 2002:: addresses embed private 10.x IPv4 addresses, which are Google's internal transport hosts and the recipient's own mailbox servers. Private addresses carry no geolocation. Gmail strips X-Originating-IP, so the sender's client IP never reaches the recipient. Geolocating these values returns Google's data centres, not the operator.",
         codeBlock: {
           language: "text",
           title: "Decoded addresses",
@@ -289,8 +343,10 @@ export default {
   2      209.85.220.65  mail-sor-f65.google.com    10.5.113.24 (mailbox), 10.23.9.2
   3      209.85.220.41  mail-sor-f41.google.com    10.5.113.24 (mailbox), 10.83.194.196, 10.5.105.14
   4      209.85.220.41  mail-sor-f41.google.com    10.5.113.25 (mailbox), 10.46.171.10, 10.5.101.28
+  5      209.85.220.41  mail-sor-f41.google.com    10.5.113.24 (mailbox), 10.5.105.12, 10.5.105.14
+         209.85.128.182 mail-yw1-f182.google.com
 
-  X-Originating-IP: absent in all four (stripped by Gmail)`,
+  X-Originating-IP: absent in all five (stripped by Gmail)`,
         },
       },
       {
@@ -331,16 +387,40 @@ export default {
   Template slips "Junior-to-mid; 8+ years", "Dear Adrian lee"`,
         },
       },
+      {
+        step: "8. Email 5: A Custom Domain Over a Gmail Account",
+        content:
+          "Twenty-six days after email 4, 'Hammed Holas' wrote from careersvisor.com, the first non-Gmail From address in the campaign. The wording gives the link away: its profile sentence is nearly the same as those in emails 2 and 3. The HTML nesting matches emails 1 to 3 exactly, the +0100 offset matches emails 1, 3 and 4, and the send lands at 10:28 SGT, inside the morning window. The domain is a front. Registration data shows it was created on 3 November 2026, five days before email 1. The Return-Path is holahoney001@gmail.com, and the sender value in the Streak tracking pixel decodes to the same account. The smtp.gmail.com hop fits Gmail's 'Send mail as' feature, which puts a custom address on a normal Gmail account. SPF passes for gmail.com, not for careersvisor.com. No DKIM signature covers the domain, and it publishes no DMARC record, so nothing authenticates the From address. Its MX records point to Cloudflare Email Routing, a forwarding service.",
+        codeBlock: {
+          language: "text",
+          title: "Email 5: wording match and domain check",
+          code: `Email 2   "Your background across IT engineering, cybersecurity, network infrastructure
+             and product-focused work ... reflects a broad perspective"
+  Email 3   "Your experience spans IT engineering, cybersecurity, network infrastructure
+             and product-related work"
+  Email 5   "Your background across IT engineering, cybersecurity, networking and
+             product management reflects a broad technical foundation"
+
+  From          hammedholas@careersvisor.com
+  Return-Path   holahoney001@gmail.com
+  Registered    2026-11-03 (email 1 sent 2026-11-08)
+  MX            route1-3.mx.cloudflare.net (forwarding)
+  SPF           pass for gmail.com, not aligned with the From domain
+  DKIM          none for careersvisor.com
+  DMARC         no record published`,
+        },
+      },
     ],
-  
+
     recommendations: [
-      "Do not send a CV, NRIC, passport, or bank details to any of the four senders.",
+      "Do not send a CV, NRIC, passport, or bank details to any of the five senders.",
       "Treat a salary range in an unsolicited email as bait, not as evidence of a real role.",
       "Do not reply, including with the keyword. A reply confirms a live, job-seeking target.",
       "Verify any agency and recruiter in the MOM EA Directory before sharing personal data.",
+      "Check a recruiter's domain age with a WHOIS lookup, and compare the Return-Path with the From address.",
       "Disable automatic image loading in Gmail to block tracking pixels.",
       "Never pay a fee for a job, and never run an unsolicited 'assessment' file outside an isolated VM.",
-      "Report all four accounts via Gmail 'Report phishing' and submit the campaign to ScamShield.",
+      "Report all five accounts via Gmail 'Report phishing' and submit the campaign to ScamShield.",
       "Remove phone, address, and date of birth from any publicly downloadable CV.",
       "Do not geolocate Gmail relay IPs. Decode 2002:: addresses and mark private ranges as internal.",
     ],
@@ -357,6 +437,8 @@ export default {
       "Persona Reuse Under a New Account",
       "Retargeting with Softened Asks",
       "Salary Lure",
+      "Newly Registered Domain as a Front",
+      "Custom From Address over a Gmail Account",
       "Scheduled Delivery to Recipient's Timezone",
       "Sender Location Concealment via Gmail Infrastructure",
     ],
@@ -366,14 +448,20 @@ export default {
       { type: "Email",   value: "qakinola29@gmail.com (email 2)" },
       { type: "Email",   value: "samuel.executive28@gmail.com (email 3)" },
       { type: "Email",   value: "gideonsalau83@gmail.com (email 4)" },
+      { type: "Email",   value: "holahoney001@gmail.com (sending account, email 5)" },
+      { type: "Email",   value: "hammedholas@careersvisor.com (From address, email 5)" },
       { type: "Name",    value: "Gideon S, 'Career Consultant' (unverified persona, email 1)" },
       { type: "Name",    value: "Akinola Quadri (unverified persona, email 2)" },
       { type: "Name",    value: "Samuel Executive (placeholder identity, email 3)" },
       { type: "Name",    value: "Gideon Salau (reused 'Gideon S' persona, email 4)" },
+      { type: "Name",    value: "Hammed Holas, 'Hola' (unverified persona, email 5)" },
       { type: "Company", value: "Ashmont Search (no discoverable registration or web presence, email 1)" },
+      { type: "Domain",  value: "careersvisor.com (registered 2026-11-03, email 5)" },
+      { type: "Domain",  value: "mailfoogae.appspot.com (Streak tracking pixel host; legitimate service, email 5)" },
       { type: "Domain",  value: "p.mailmerge.eu (tracking pixel host, email 2)" },
       { type: "URL",     value: "hxxps://p[.]mailmerge[.]eu/trace/mail/[redacted].png?u=[redacted] (email 2)" },
       { type: "IP",      value: "209.85.220.41 (Google relay; shared infrastructure, not an attacker IOC)" },
       { type: "IP",      value: "209.85.220.65 (Google relay; shared infrastructure, not an attacker IOC)" },
+      { type: "IP",      value: "209.85.128.182 (Google relay; shared infrastructure, not an attacker IOC)" },
     ],
 };
