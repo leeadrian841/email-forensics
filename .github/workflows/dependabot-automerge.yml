@@ -1,9 +1,7 @@
 # Dependabot Auto-Merge
-# Runs a build test on every Dependabot PR.
-# If the build passes AND the update is patch or minor, it auto-merges.
+# Runs the case data check and a build on every Dependabot PR.
+# If both pass AND the update is patch or minor, it merges and deploys.
 # Major version updates are left for manual review.
-#
-# Requires: Allow auto-merge must be enabled in repo Settings → General.
 
 name: Dependabot Auto-Merge
 
@@ -15,8 +13,7 @@ on:
       - reopened
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   # ── Build test ─────────────────────────────────────────────────────────────
@@ -39,6 +36,10 @@ jobs:
         working-directory: frontend
         run: yarn install
 
+      - name: Check case study data
+        working-directory: frontend
+        run: node --test tests/cases.test.js
+
       - name: Build
         working-directory: frontend
         run: yarn build
@@ -49,6 +50,10 @@ jobs:
   auto-merge:
     name: Auto-merge patch / minor
     needs: build-test
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     # Only run after a successful build, and only on Dependabot PRs
     if: github.actor == 'dependabot[bot]'
     runs-on: ubuntu-latest
@@ -60,18 +65,18 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Auto-merge patch updates
-        if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
-        run: gh pr merge --auto --squash "$PR_URL"
+      - name: Merge patch and minor updates, then deploy
+        if: |
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        # --match-head-commit merges only the commit that was tested.
+        # A merge made with GITHUB_TOKEN does not trigger deploy.yml, so start it here.
+        run: |
+          gh pr merge --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
+          gh workflow run deploy.yml --ref main --repo "$GITHUB_REPOSITORY"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Auto-merge minor updates
-        if: steps.metadata.outputs.update-type == 'version-update:semver-minor'
-        run: gh pr merge --auto --squash "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Skip major updates (manual review required)
