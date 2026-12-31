@@ -1,6 +1,9 @@
 # Dependabot configuration
 # https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
+# Vulnerability alerts and security fix PRs run as soon as an advisory is
+# published. `schedule` and `cooldown` below apply only to version updates.
+
 version: 2
 
 updates:
@@ -13,11 +16,20 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "Asia/Singapore"
+    # Skip releases newer than 7 days, so bad releases can be caught first
+    cooldown:
+      default-days: 7
     # Limit open PRs to avoid noise
     open-pull-requests-limit: 10
-    # Group all non-major updates into a single PR per week
+    # One PR per week for non-major updates, and one for non-major security fixes.
+    # Majors get their own PR so they don't block auto-merge of the rest.
     groups:
       all-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
+      security-fixes:
+        applies-to: security-updates
         update-types:
           - "minor"
           - "patch"
@@ -33,7 +45,18 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Singapore"
+    cooldown:
+      default-days: 7
+    groups:
+      all-actions:
+        patterns: ["*"]
+      actions-security-fixes:
+        applies-to: security-updates
+        patterns: ["*"]
     labels:
       - "dependencies"
       - "github-actions"
