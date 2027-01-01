@@ -19,6 +19,7 @@ import {
   BookOpen,
   Terminal,
   ExternalLink,
+  Wrench,
   ChevronDown,
   ChevronUp,
   Shield,
@@ -475,9 +476,17 @@ const Guide = () => {
               <ExternalLink className="w-3.5 h-3.5" />
               Resources
             </div>
-            <h2 className="text-2xl font-bold text-[#f0f4f8] font-mono mb-6">
+            <h2 className="text-2xl font-bold text-[#f0f4f8] font-mono mb-4">
               Forensic Tools & Resources
             </h2>
+            <div className="flex items-center gap-5 text-[#8899aa] text-xs font-mono mb-4">
+              <span className="flex items-center gap-1.5">
+                <Wrench className="w-4 h-4 text-[#22d3ee]" aria-hidden="true" /> Tool
+              </span>
+              <span className="flex items-center gap-1.5">
+                <BookOpen className="w-4 h-4 text-[#f59e0b]" aria-hidden="true" /> Resource
+              </span>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {GUIDE_CONTENT.tools.map((tool, i) => (
                 <a
@@ -485,17 +494,24 @@ const Guide = () => {
                   href={tool.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block bg-[#0d1526] border border-[#1a2d45] rounded-xl p-5 hover:border-[#22d3ee]/30 transition-all duration-200 hover:shadow-[0_0_20px_rgba(34,211,238,0.05)]"
+                  className="group flex flex-col bg-[#0d1526] border border-[#1a2d45] rounded-xl p-5 hover:border-[#22d3ee]/30 transition-all duration-200 hover:shadow-[0_0_20px_rgba(34,211,238,0.05)]"
                 >
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <h3 className="text-[#f0f4f8] font-semibold font-mono text-sm group-hover:text-[#22d3ee] transition-colors duration-200">
                       {tool.name}
                     </h3>
-                    <ExternalLink className="w-3.5 h-3.5 text-[#4a5568] group-hover:text-[#22d3ee] shrink-0 mt-0.5 transition-colors duration-200" />
+                    {tool.type === "resource" ? (
+                      <BookOpen className="w-4 h-4 text-[#f59e0b] shrink-0 mt-0.5" role="img" aria-label="Resource" />
+                    ) : (
+                      <Wrench className="w-4 h-4 text-[#22d3ee] shrink-0 mt-0.5" role="img" aria-label="Tool" />
+                    )}
                   </div>
                   <p className="text-[#8899aa] text-xs font-mono leading-relaxed">
                     {tool.description}
                   </p>
+                  <div className="mt-auto pt-3 flex justify-end">
+                    <ExternalLink className="w-3.5 h-3.5 text-[#4a5568] group-hover:text-[#22d3ee] transition-colors duration-200" />
+                  </div>
                 </a>
               ))}
             </div>

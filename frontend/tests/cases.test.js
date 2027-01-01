@@ -51,3 +51,6 @@ test("case ids are unique", () => {
 });
 
 test("guide images exist", () => assert.deepEqual(missingImages(GUIDE_CONTENT), []));
+
+test("guide tools have a valid type", () =>
+  assert.deepEqual(GUIDE_CONTENT.tools.filter((t) => !["tool", "resource"].includes(t.type)), []));

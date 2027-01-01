@@ -332,78 +332,133 @@ export const GUIDE_CONTENT = {
     "Can you verify this request through a separate, known communication channel?",
   ],
 
+  // type: "tool" (spanner icon) or "resource" (open-book icon)
   tools: [
     {
+      name: "Google Phishing Quiz",
+      type: "resource",
+      url: "https://phishingquiz.withgoogle.com/",
+      description:
+        "Practise telling real emails from phishing with interactive examples. A good starting point for beginners.",
+    },
+    {
+      name: "ScamShield",
+      type: "resource",
+      url: "https://www.scamshield.gov.sg/",
+      description:
+        "Singapore's official service for checking and reporting suspected scams.",
+    },
+    {
+      name: "Gmail Help - Trace an Email with Its Full Header",
+      type: "resource",
+      url: "https://support.google.com/mail/answer/29436",
+      description:
+        "How to find an email's full header and read the path it took to your inbox.",
+    },
+    {
+      name: "Cloudflare - DMARC, DKIM, and SPF Explained",
+      type: "resource",
+      url: "https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/",
+      description:
+        "Plain-language guide to how the three email authentication checks work together.",
+    },
+    {
+      name: "Microsoft - Anti-Spam Message Headers",
+      type: "resource",
+      url: "https://learn.microsoft.com/en-us/defender-office-365/message-headers-eop-mdo",
+      description:
+        "Reference for the spam and authentication codes Microsoft 365 adds to email headers, such as SCL.",
+    },
+    {
+      name: "MITRE ATT&CK - Phishing (T1566)",
+      type: "resource",
+      url: "https://attack.mitre.org/techniques/T1566/",
+      description:
+        "Standard names for phishing techniques, with real-world examples, detections, and mitigations.",
+    },
+    {
       name: "MXToolbox Header Analyzer",
+      type: "tool",
       url: "https://mxtoolbox.com/EmailHeaders.aspx",
       description:
         "Paste raw headers for automated analysis and visualization of the email routing chain.",
     },
     {
       name: "Google Admin Toolbox Messageheader",
+      type: "tool",
       url: "https://toolbox.googleapps.com/apps/messageheader/",
       description:
         "Google's own header analyzer — excellent for Gmail headers and SPF/DKIM/DMARC breakdown.",
     },
     {
       name: "VirusTotal",
+      type: "tool",
       url: "https://www.virustotal.com",
       description:
         "Check suspicious domains, URLs, IPs, and file hashes against 70+ threat intelligence databases.",
     },
     {
       name: "AbuseIPDB",
+      type: "tool",
       url: "https://www.abuseipdb.com",
       description:
         "IP reputation database — check if an originating IP has been reported for abuse.",
     },
     {
       name: "WHOIS Lookup",
+      type: "tool",
       url: "https://whois.domaintools.com",
       description:
         "Check domain registration date, registrar, and ownership history.",
     },
     {
       name: "PhishTool",
+      type: "tool",
       url: "https://www.phishtool.com",
       description:
         "Automated phishing email analysis — upload an .eml file for header parsing, URL extraction, and threat scoring.",
     },
     {
       name: "Phishtank",
+      type: "tool",
       url: "https://www.phishtank.com",
       description:
         "Community-driven database of verified phishing URLs.",
     },
     {
       name: "URLVoid - Web Page Screenshot",
+      type: "tool",
       url: "https://www.urlvoid.com/web-page-screenshot/",
       description:
         "View web pages without getting infected by an exploit or by malicious code injected in the web page.",
     },
     {
       name: "Hunter - Email Verifier",
+      type: "tool",
       url: "https://hunter.io/email-verifier",
       description:
         "Verify email addresses for both valid email and server statuses.",
     },
     {
       name: "GHunt - Google OSINT",
+      type: "tool",
       url: "https://ghunt.org/",
       description:
         "OSINT tool designed to gather and analyze publicly available information linked to Google accounts",
     },
     {
       name: "EmailOSINT - Reverse Email Lookup",
+      type: "tool",
       url: "https://emailosint.org",
       description:
         "Look up the online accounts, data breaches, and infostealer logs linked to an email address.",
     },
     {
-      name: "Cloudflare - DMARC, DKIM, and SPF Explained",
-      url: "https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/",
+      name: "Learn and Test DMARC",
+      type: "tool",
+      url: "https://www.learndmarc.com/",
       description:
-        "Plain-language guide to how the three email authentication checks work together.",
+        "Send a test email and watch the SPF, DKIM, and DMARC checks run step by step.",
     },
   ],
 };
