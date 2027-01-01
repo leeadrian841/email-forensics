@@ -510,7 +510,8 @@ const Guide = () => {
                     {tool.description}
                   </p>
                   <div className="mt-auto pt-3 flex justify-end">
-                    <ExternalLink className="w-3.5 h-3.5 text-[#4a5568] group-hover:text-[#22d3ee] transition-colors duration-200" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#8899aa] group-hover:text-[#22d3ee] transition-colors duration-200" aria-hidden="true" />
                   </div>
                 </a>
               ))}
