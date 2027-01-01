@@ -400,10 +400,10 @@ export const GUIDE_CONTENT = {
         "Look up the online accounts, data breaches, and infostealer logs linked to an email address.",
     },
     {
-      name: "SendTrust - Email Security Best Practices",
-      url: "https://sendtrust.io/guides/email-security",
+      name: "Cloudflare - DMARC, DKIM, and SPF Explained",
+      url: "https://www.cloudflare.com/learning/email-security/dmarc-dkim-spf/",
       description:
-        "Informative articles on email security",
+        "Plain-language guide to how the three email authentication checks work together.",
     },
   ],
 };
