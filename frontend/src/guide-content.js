@@ -394,6 +394,12 @@ export const GUIDE_CONTENT = {
         "OSINT tool designed to gather and analyze publicly available information linked to Google accounts",
     },
     {
+      name: "EmailOSINT - Reverse Email Lookup",
+      url: "https://emailosint.org",
+      description:
+        "Look up the online accounts, data breaches, and infostealer logs linked to an email address.",
+    },
+    {
       name: "SendTrust - Email Security Best Practices",
       url: "https://sendtrust.io/guides/email-security",
       description:
